@@ -26,8 +26,20 @@ const userSchema = new mongoose.Schema({
             }
         }
     },
+    avatar:{
+        type:String
+    },
+    bio:{
+        type:String
+    },
     skills:{
         type:[String],
+    },
+    gender:{
+        type:String
+    },
+    age:{
+        type:Number
     }
 },{timestamps:true})
 

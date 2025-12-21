@@ -1,6 +1,8 @@
 require('dotenv').config()
+const User = require('../models/User')
 const jwt = require('jsonwebtoken')
-const checkToken = (req, res, next) => {
+
+const checkToken = async (req, res, next) => {
   const token = req.cookies?.token;
 
   if (!token) {
@@ -9,11 +11,17 @@ const checkToken = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; 
-    next(); 
+    const { id } = decoded;
+    console.log("Decoded:", decoded);
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    req.user = user;
+    next();
   } catch (err) {
-    return res.status(400).json({ message: "Please Login Again" });
-    console.log(err)
+    console.log(err);
+    return res.status(400).json({ message: "Please login again" });
   }
 };
-module.exports = checkToken
+
+module.exports = checkToken;
